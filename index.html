@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cyber URL Analyzer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Live cybersecurity scanner</p>
+          <h1>Cyber URL Analyzer</h1>
+          <p class="subcopy">Check live status, redirects, broken links, TLS, DNS, headers, and security risk signals from one focused dashboard.</p>
+        </div>
+        <form id="scan-form" class="scan-box">
+          <label for="url-input">Target URL</label>
+          <div class="input-row">
+            <input id="url-input" name="url" placeholder="https://example.com" autocomplete="url" required />
+            <button id="scan-button" type="submit">Scan</button>
+          </div>
+          <div class="quick-row">
+            <button type="button" data-url="https://example.com">Example</button>
+            <button type="button" data-url="https://github.com">GitHub</button>
+            <button type="button" data-url="https://www.wikipedia.org">Wikipedia</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="state" class="state idle">Enter a URL and start a scan.</section>
+
+      <section id="results" class="results hidden">
+        <div class="score-panel">
+          <div>
+            <p class="label">Security Score</p>
+            <div id="score" class="score">--</div>
+          </div>
+          <div class="summary-grid">
+            <div><span>Status</span><strong id="status">--</strong></div>
+            <div><span>Response</span><strong id="response-time">--</strong></div>
+            <div><span>Links</span><strong id="links-summary">--</strong></div>
+            <div><span>Final URL</span><strong id="final-url">--</strong></div>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel">
+            <div class="panel-title">
+              <h2>Security Findings</h2>
+              <span id="finding-count">0</span>
+            </div>
+            <div id="findings" class="finding-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-title">
+              <h2>TLS & DNS</h2>
+            </div>
+            <div id="tls-dns" class="kv-list"></div>
+          </section>
+
+          <section class="panel wide">
+            <div class="panel-title">
+              <h2>Link Checker</h2>
+              <span id="link-count">0 checked</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>URL</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody id="links-table"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-title">
+              <h2>Security Headers</h2>
+            </div>
+            <div id="headers" class="header-grid"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-title">
+              <h2>Tech Signals</h2>
+            </div>
+            <div id="tech" class="kv-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
